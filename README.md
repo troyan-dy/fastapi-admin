@@ -1,36 +1,46 @@
-# FastAPI-template-repository
+# fastapi-admin
 
-## Dependencies
-- docker-compose
-- python 3.14
+[![Lint and run tests](https://github.com/troyan-dy/fastapi-admin/actions/workflows/lint_and_test.yml/badge.svg)](https://github.com/troyan-dy/fastapi-admin/actions/workflows/lint_and_test.yml)
 
-## Commands
-### Install
-- `make setup`
+Minimal FastAPI service starter featuring an async `/ping` health-check endpoint, Docker / Docker Compose support, strict static analysis (`mypy`, `flake8`, `wemake-python-styleguide`), `black`/`isort` formatting, and async tests powered by `pytest` + `httpx`.
 
-### Run tests
-- `make test`
-### Linting
-- `make lint`
-- `make wps` (wemake-python-styleguide: `flake8 app tests --select=WPS`)
+## Requirements
+- Python 3.14+
+- Docker & Docker Compose (optional, for containerized runs)
 
-### Formatting
-- `make format`
+## Getting Started
 
-### Start in docker
-- `make start`
-- `make stop`
-
-
-## Usage
-
-- Curl
+### Install dependencies
 ```bash
-curl -X GET http://0.0.0.0:8000/ping
+make setup
 ```
 
-- Response
+### Run locally
+```bash
+python3.14 -m app.app
+```
+
+### Run with Docker
+```bash
+make start
+make stop
+```
+
+## Development Commands
+
+- **Tests**: `make test`
+- **Lint & typecheck**: `make lint` (`mypy` + `flake8`)
+- **Styleguide (WPS)**: `make wps` (`flake8 app tests --select=WPS`)
+- **Format**: `make format` (`black` + `isort`)
+
+## API Usage
 
 ```bash
+curl -X GET http://localhost:8000/ping
+```
+
+Response:
+
+```text
 pong
 ```
